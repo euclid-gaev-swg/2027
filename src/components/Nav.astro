@@ -1,0 +1,17 @@
+---
+import { base } from '../site';
+
+interface Props { plain?: boolean }
+const { plain = false } = Astro.props;
+---
+<header class:list={['site', { plain }]}>
+  <div class="wrap bar">
+    <a class="brand" href={base}>GAEV-SWG 2027</a>
+    <nav aria-label="Site">
+      <a href={`${base}#register`}>Register</a>
+      <a href={`${base}#venue`}>Venue</a>
+      <a href={`${base}#travel`}>Travel</a>
+      <a href={`${base}code-of-conduct/`}>Code of conduct</a>
+    </nav>
+  </div>
+</header>

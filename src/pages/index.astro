@@ -1,44 +1,21 @@
 ---
 import { Image } from 'astro:assets';
-import '../styles/global.css';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
 import heroImg from '../assets/euclid-m81-ngc3077.webp';
-
-const form = 'https://forms.gle/RjuHyf8nbYi5sgfDA';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import { base, form, deadline } from '../site';
 
 const keyDates = [
   { when: 'Now', what: 'Registration open' },
-  { when: 'TBC', what: 'Deadline for contributions' },
-  { when: 'TBC', what: 'Registration closes' },
+  { when: deadline, what: 'Deadline for registration and contributions' },
   { when: '31 March – 2 April 2027', what: 'Meeting in Cambridge' },
 ];
 ---
-<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Euclid GAEV-SWG meeting 2027, Cambridge</title>
-  <meta name="description" content="Euclid Galaxy and AGN Evolution Scientific Working Group meeting, 31 March – 2 April 2027, Institute of Astronomy, Cambridge.">
-  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-</head>
-<body>
+<Base title="Euclid GAEV-SWG meeting 2027, Cambridge">
   <section class="hero" id="top" aria-labelledby="title">
     <Image src={heroImg} alt="" widths={[960, 1600, 2400, 3320]} sizes="100vw"
            loading="eager" fetchpriority="high" class="hero-img" />
-    <header class="site">
-      <div class="wrap bar">
-        <a class="brand" href="#top">GAEV-SWG 2027</a>
-        <nav aria-label="Sections">
-          <a href="#register">Register</a>
-          <a href="#venue">Venue</a>
-          <a href="#travel">Travel</a>
-        </nav>
-      </div>
-    </header>
+    <Nav />
     <div class="wrap hero-text">
       <h1 id="title">Euclid Galaxy &amp; AGN&nbsp;Evolution</h1>
       <p class="hero-sub">Scientific Working Group meeting</p>
@@ -50,6 +27,7 @@ const keyDates = [
         <a class="btn btn-light" href={form}>Register</a>
         <a href="#venue">Venue and travel</a>
       </p>
+      <p class="hero-note">Registration closes {deadline}</p>
     </div>
     <p class="credit">M81 and NGC 3077 seen by Euclid. ESA/Euclid/Euclid Consortium/NASA</p>
   </section>
@@ -59,8 +37,10 @@ const keyDates = [
       <div class="wrap split">
         <div class="prose">
           <h2 id="register-h">Registration</h2>
-          <p>Register with the online form. If you would like to give a talk or present a poster, add a contribution title and abstract on the same form.</p>
+          <p>Registration is open to members of the Euclid Consortium. Please register with the online form by {deadline}.</p>
+          <p>If you would like to give a talk or present a poster, add a contribution title and abstract on the same form. We particularly encourage contributions from early-career researchers and from groups under-represented in astronomy.</p>
           <p><a class="btn" href={form}>Open the registration form</a></p>
+          <p class="small">All participants are expected to follow the meeting’s <a href={`${base}code-of-conduct/`}>code of conduct</a>.</p>
         </div>
         <div>
           <h3>Key dates</h3>
@@ -119,10 +99,4 @@ const keyDates = [
     </section>
   </main>
 
-  <footer class="site">
-    <div class="wrap">
-      <p>Euclid Galaxy and AGN Evolution Scientific Working Group meeting 2027, hosted by the Institute of Astronomy, University of Cambridge.</p>
-    </div>
-  </footer>
-</body>
-</html>
+</Base>
