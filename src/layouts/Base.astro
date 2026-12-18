@@ -11,7 +11,7 @@ const { title } = Astro.props;
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
-  <meta name="description" content="Euclid Galaxy and AGN Evolution Scientific Working Group meeting, 31 March – 2 April 2027, Institute of Astronomy, Cambridge.">
+  <meta name="description" content="Euclid Galaxy and AGN Evolution Scientific Working Group workshop, 31 March – 2 April 2027, Institute of Astronomy, Cambridge.">
   <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,8 +20,14 @@ const { title } = Astro.props;
 <body>
   <slot />
   <footer class="site">
+    <div class="wrap logos">
+      <a class="lockup" href="https://www.ast.cam.ac.uk/">
+        <img src={`${base}logos/ucam-colour-text-black.svg`} width="160" height="33" alt="University of Cambridge">
+        <span>Institute of Astronomy</span>
+      </a>
+    </div>
     <div class="wrap foot">
-      <p>Euclid Galaxy and AGN Evolution Scientific Working Group meeting 2027, hosted by the Institute of Astronomy, University of Cambridge.</p>
+      <p>Euclid Galaxy and AGN Evolution Scientific Working Group workshop 2027, hosted by the Institute of Astronomy, University of Cambridge.</p>
       <p><a href={`${base}code-of-conduct/`}>Code of conduct</a></p>
     </div>
   </footer>

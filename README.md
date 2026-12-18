@@ -1,6 +1,6 @@
-# Euclid GAEV-SWG meeting 2027
+# Euclid GAEV-SWG workshop 2027
 
-Website for the Euclid Galaxy and AGN Evolution Scientific Working Group meeting,
+Website for the Euclid Galaxy and AGN Evolution Scientific Working Group workshop,
 31 March – 2 April 2027, Institute of Astronomy, Cambridge.
 
 Built with [Astro](https://astro.build); deployed to GitHub Pages on every push to `main`.

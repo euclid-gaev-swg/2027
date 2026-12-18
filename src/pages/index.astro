@@ -8,17 +8,17 @@ import { base, form, deadline } from '../site';
 const keyDates = [
   { when: 'Now', what: 'Registration open' },
   { when: deadline, what: 'Deadline for registration and contributions' },
-  { when: '31 March – 2 April 2027', what: 'Meeting in Cambridge' },
+  { when: '31 March – 2 April 2027', what: 'Workshop in Cambridge' },
 ];
 ---
-<Base title="Euclid GAEV-SWG meeting 2027, Cambridge">
+<Base title="Euclid GAEV-SWG workshop 2027, Cambridge">
   <section class="hero" id="top" aria-labelledby="title">
     <Image src={heroImg} alt="" widths={[960, 1600, 2400, 3320]} sizes="100vw"
            loading="eager" fetchpriority="high" class="hero-img" />
     <Nav />
     <div class="wrap hero-text">
       <h1 id="title">Euclid Galaxy &amp; AGN&nbsp;Evolution</h1>
-      <p class="hero-sub">Scientific Working Group meeting</p>
+      <p class="hero-sub">Scientific Working Group workshop</p>
       <p class="hero-when">
         <time datetime="2027-03-31">31 March</time> – <time datetime="2027-04-02">2 April 2027</time><br>
         Institute of Astronomy, Cambridge
@@ -40,14 +40,14 @@ const keyDates = [
           <p>Registration is open to members of the Euclid Consortium. Please register with the online form by {deadline}.</p>
           <p>If you would like to give a talk or present a poster, add a contribution title and abstract on the same form. We particularly encourage contributions from early-career researchers and from groups under-represented in astronomy.</p>
           <p><a class="btn" href={form}>Open the registration form</a></p>
-          <p class="small">All participants are expected to follow the meeting’s <a href={`${base}code-of-conduct/`}>code of conduct</a>.</p>
+          <p class="small">All participants are expected to follow the workshop’s <a href={`${base}code-of-conduct/`}>code of conduct</a>.</p>
         </div>
         <div>
           <h3>Key dates</h3>
           <ol class="timeline">
             {keyDates.map(d => <li><span class="when">{d.when}</span>{d.what}</li>)}
           </ol>
-          <p class="small"><a href={`${base}gaev-swg-2027.ics`} download>Add the meeting to your calendar</a></p>
+          <p class="small"><a href={`${base}gaev-swg-2027.ics`} download>Add the workshop to your calendar</a></p>
         </div>
       </div>
     </section>
@@ -56,8 +56,8 @@ const keyDates = [
       <div class="wrap split">
         <div class="prose">
           <h2 id="venue-h">Venue</h2>
-          <p>The meeting is held at the Institute of Astronomy (IoA), University of Cambridge, on the western edge of the city and about 30 minutes’ walk from the centre.</p>
-          <p>Room details will be confirmed closer to the meeting.</p>
+          <p>The workshop is held at the Institute of Astronomy (IoA), University of Cambridge, on the western edge of the city and about 30 minutes’ walk from the centre.</p>
+          <p>Room details will be confirmed closer to the workshop.</p>
         </div>
         <div>
           <h3>Address</h3>
@@ -91,7 +91,7 @@ const keyDates = [
           </div>
           <div>
             <h3>Where to stay</h3>
-            <p>The meeting falls in the University’s Easter vacation, when many colleges let guest rooms through <a href="https://www.universityrooms.com/">University Rooms</a>.</p>
+            <p>The workshop falls in the University’s Easter vacation, when many colleges let guest rooms through <a href="https://www.universityrooms.com/">University Rooms</a>.</p>
             <p>Hotels in the city centre fill up quickly in spring, so book early.</p>
           </div>
         </div>
