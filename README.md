@@ -11,5 +11,4 @@ npm run dev      # http://localhost:4321/2027/
 npm run build
 ```
 
-Programme and key dates live at the top of `src/pages/index.astro`.
-The hero figure is drawn by `src/scripts/hero.js`.
+Key dates live at the top of `src/pages/index.astro`; the hero image is `src/assets/euclid-m81-ngc3077.webp`.

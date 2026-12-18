@@ -1,52 +1,16 @@
 ---
+import { Image } from 'astro:assets';
 import '../styles/global.css';
+import heroImg from '../assets/euclid-m81-ngc3077.webp';
 
 const form = 'https://forms.gle/RjuHyf8nbYi5sgfDA';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-const days = [
-  {
-    name: 'Wednesday 31 March',
-    slots: [
-      { time: '12:00', title: 'Registration and lunch', pause: true },
-      { time: '13:30', title: 'Welcome and SWG overview' },
-      { time: '14:00', title: 'Euclid data products for galaxy evolution' },
-      { time: '15:30', title: 'Coffee', pause: true },
-      { time: '16:00', title: 'Galaxy morphology and structure' },
-      { time: '17:30', title: 'Posters and drinks reception', pause: true },
-    ],
-  },
-  {
-    name: 'Thursday 1 April',
-    slots: [
-      { time: '09:00', title: 'Stellar mass assembly and quenching' },
-      { time: '10:30', title: 'Coffee', pause: true },
-      { time: '11:00', title: 'AGN selection and demographics' },
-      { time: '12:30', title: 'Lunch', pause: true },
-      { time: '14:00', title: 'Galaxies and their environment' },
-      { time: '15:30', title: 'Coffee', pause: true },
-      { time: '16:00', title: 'Key project working sessions' },
-      { time: '19:00', title: 'Conference dinner (venue TBC)', pause: true },
-    ],
-  },
-  {
-    name: 'Friday 2 April',
-    slots: [
-      { time: '09:00', title: 'The Euclid Deep Fields and the high-redshift Universe' },
-      { time: '10:30', title: 'Coffee', pause: true },
-      { time: '11:00', title: 'Synergies with JWST, Rubin and spectroscopic surveys' },
-      { time: '12:30', title: 'Discussion and next steps' },
-      { time: '13:00', title: 'Close, with lunch', pause: true },
-    ],
-  },
-];
-
-// Dot colours run blue → red as the meeting approaches
 const keyDates = [
-  { when: 'Now', what: 'Registration open', c: 'var(--blue)' },
-  { when: 'TBC', what: 'Deadline for contributions', c: 'color-mix(in srgb, var(--blue), var(--green))' },
-  { when: 'TBC', what: 'Registration closes', c: 'var(--green)' },
-  { when: '31 March – 2 April 2027', what: 'Meeting in Cambridge', c: 'var(--red)' },
+  { when: 'Now', what: 'Registration open' },
+  { when: 'TBC', what: 'Deadline for contributions' },
+  { when: 'TBC', what: 'Registration closes' },
+  { when: '31 March – 2 April 2027', what: 'Meeting in Cambridge' },
 ];
 ---
 <!DOCTYPE html>
@@ -62,89 +26,35 @@ const keyDates = [
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header class="site">
-    <div class="wrap bar">
-      <a class="brand" href="#top">GAEV-SWG 2027</a>
-      <nav aria-label="Sections">
-        <a href="#about">About</a>
-        <a href="#programme">Programme</a>
-        <a href="#register">Register</a>
-        <a href="#venue">Venue</a>
-        <a href="#travel">Travel</a>
-      </nav>
+  <section class="hero" id="top" aria-labelledby="title">
+    <Image src={heroImg} alt="" widths={[960, 1600, 2400, 3320]} sizes="100vw"
+           loading="eager" fetchpriority="high" class="hero-img" />
+    <header class="site">
+      <div class="wrap bar">
+        <a class="brand" href="#top">GAEV-SWG 2027</a>
+        <nav aria-label="Sections">
+          <a href="#register">Register</a>
+          <a href="#venue">Venue</a>
+          <a href="#travel">Travel</a>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap hero-text">
+      <h1 id="title">Euclid Galaxy &amp; AGN&nbsp;Evolution</h1>
+      <p class="hero-sub">Scientific Working Group meeting</p>
+      <p class="hero-when">
+        <time datetime="2027-03-31">31 March</time> – <time datetime="2027-04-02">2 April 2027</time><br>
+        Institute of Astronomy, Cambridge
+      </p>
+      <p class="actions">
+        <a class="btn btn-light" href={form}>Register</a>
+        <a href="#venue">Venue and travel</a>
+      </p>
     </div>
-  </header>
+    <p class="credit">M81 and NGC 3077 seen by Euclid. ESA/Euclid/Euclid Consortium/NASA</p>
+  </section>
 
   <main>
-    <section class="hero" id="top" aria-labelledby="title">
-      <div class="wrap hero-inner">
-        <div class="hero-title" data-keepout>
-          <h1 id="title">Euclid Galaxy &amp; AGN&nbsp;Evolution</h1>
-          <p class="hero-sub">Scientific Working Group meeting</p>
-          <p class="hero-when">
-            <time datetime="2027-03-31">31 March</time> – <time datetime="2027-04-02">2 April 2027</time><br>
-            Institute of Astronomy, Cambridge
-          </p>
-          <p class="actions">
-            <a class="btn" href={form}>Register</a>
-            <a href="#programme">See the draft programme</a>
-          </p>
-        </div>
-        <figure class="hero-fig">
-          <div class="plot"><svg role="img" aria-label="Schematic colour–mass diagram of galaxies"></svg></div>
-          <figcaption data-keepout>
-            <b>Fig. 1.</b> Schematic colour–mass diagram. Star-forming galaxies in the
-            <span class="key" style="--c: var(--blue)"></span>blue cloud cross the
-            <span class="key" style="--c: var(--green)"></span>green valley as they quench onto the
-            <span class="key" style="--c: var(--red)"></span>red sequence.
-            <span class="key ring"></span>Rings mark AGN hosts.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="block" id="about" aria-labelledby="about-h">
-      <div class="wrap split">
-        <div class="prose">
-          <h2 id="about-h">About the meeting</h2>
-          <p>The Galaxy and AGN Evolution Scientific Working Group (GAEV-SWG) brings together Euclid Consortium members studying how galaxies and their central black holes grow, transform and stop forming stars.</p>
-          <p>Over three days at the Institute of Astronomy we will share early science from Euclid data, take stock of the group’s key projects, and plan the work ahead of the next data releases. Expect contributed talks, posters, and plenty of time for working groups to meet in person.</p>
-        </div>
-        <aside class="facts" aria-labelledby="facts-h">
-          <h3 id="facts-h">At a glance</h3>
-          <dl>
-            <dt>Dates</dt>
-            <dd>Wednesday 31 March – Friday 2 April 2027</dd>
-            <dt>Venue</dt>
-            <dd>Institute of Astronomy, Madingley Road, Cambridge</dd>
-            <dt>Format</dt>
-            <dd>In person: talks, posters and working sessions</dd>
-            <dt>Registration</dt>
-            <dd>Open now, <a href="#register">via the online form</a></dd>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
-    <section class="block" id="programme" aria-labelledby="programme-h">
-      <div class="wrap">
-        <h2 id="programme-h">Programme</h2>
-        <p class="lede">A draft outline. Sessions and timings will be finalised once contributions have been reviewed.</p>
-        <div class="days">
-          {days.map((day, i) => (
-            <section class="day" aria-labelledby={`day-${i + 1}`}>
-              <h3 id={`day-${i + 1}`}>{day.name}</h3>
-              <ol class="slots">
-                {day.slots.map(s => (
-                  <li class={s.pause ? 'pause' : undefined}><time>{s.time}</time><span>{s.title}</span></li>
-                ))}
-              </ol>
-            </section>
-          ))}
-        </div>
-      </div>
-    </section>
-
     <section class="block" id="register" aria-labelledby="register-h">
       <div class="wrap split">
         <div class="prose">
@@ -155,7 +65,7 @@ const keyDates = [
         <div>
           <h3>Key dates</h3>
           <ol class="timeline">
-            {keyDates.map(d => <li style={`--c: ${d.c}`}><span class="when">{d.when}</span>{d.what}</li>)}
+            {keyDates.map(d => <li><span class="when">{d.when}</span>{d.what}</li>)}
           </ol>
           <p class="small"><a href={`${base}gaev-swg-2027.ics`} download>Add the meeting to your calendar</a></p>
         </div>
@@ -214,9 +124,5 @@ const keyDates = [
       <p>Euclid Galaxy and AGN Evolution Scientific Working Group meeting 2027, hosted by the Institute of Astronomy, University of Cambridge.</p>
     </div>
   </footer>
-
-  <script>
-    import '../scripts/hero.js';
-  </script>
 </body>
 </html>
