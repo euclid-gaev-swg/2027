@@ -1,0 +1,222 @@
+---
+import '../styles/global.css';
+
+const form = 'https://forms.gle/RjuHyf8nbYi5sgfDA';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const days = [
+  {
+    name: 'Wednesday 31 March',
+    slots: [
+      { time: '12:00', title: 'Registration and lunch', pause: true },
+      { time: '13:30', title: 'Welcome and SWG overview' },
+      { time: '14:00', title: 'Euclid data products for galaxy evolution' },
+      { time: '15:30', title: 'Coffee', pause: true },
+      { time: '16:00', title: 'Galaxy morphology and structure' },
+      { time: '17:30', title: 'Posters and drinks reception', pause: true },
+    ],
+  },
+  {
+    name: 'Thursday 1 April',
+    slots: [
+      { time: '09:00', title: 'Stellar mass assembly and quenching' },
+      { time: '10:30', title: 'Coffee', pause: true },
+      { time: '11:00', title: 'AGN selection and demographics' },
+      { time: '12:30', title: 'Lunch', pause: true },
+      { time: '14:00', title: 'Galaxies and their environment' },
+      { time: '15:30', title: 'Coffee', pause: true },
+      { time: '16:00', title: 'Key project working sessions' },
+      { time: '19:00', title: 'Conference dinner (venue TBC)', pause: true },
+    ],
+  },
+  {
+    name: 'Friday 2 April',
+    slots: [
+      { time: '09:00', title: 'The Euclid Deep Fields and the high-redshift Universe' },
+      { time: '10:30', title: 'Coffee', pause: true },
+      { time: '11:00', title: 'Synergies with JWST, Rubin and spectroscopic surveys' },
+      { time: '12:30', title: 'Discussion and next steps' },
+      { time: '13:00', title: 'Close, with lunch', pause: true },
+    ],
+  },
+];
+
+// Dot colours run blue → red as the meeting approaches
+const keyDates = [
+  { when: 'Now', what: 'Registration open', c: 'var(--blue)' },
+  { when: 'TBC', what: 'Deadline for contributions', c: 'color-mix(in srgb, var(--blue), var(--green))' },
+  { when: 'TBC', what: 'Registration closes', c: 'var(--green)' },
+  { when: '31 March – 2 April 2027', what: 'Meeting in Cambridge', c: 'var(--red)' },
+];
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Euclid GAEV-SWG meeting 2027, Cambridge</title>
+  <meta name="description" content="Euclid Galaxy and AGN Evolution Scientific Working Group meeting, 31 March – 2 April 2027, Institute of Astronomy, Cambridge.">
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href="#top">GAEV-SWG 2027</a>
+      <nav aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#programme">Programme</a>
+        <a href="#register">Register</a>
+        <a href="#venue">Venue</a>
+        <a href="#travel">Travel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="title">
+      <div class="wrap hero-inner">
+        <div class="hero-title" data-keepout>
+          <h1 id="title">Euclid Galaxy &amp; AGN&nbsp;Evolution</h1>
+          <p class="hero-sub">Scientific Working Group meeting</p>
+          <p class="hero-when">
+            <time datetime="2027-03-31">31 March</time> – <time datetime="2027-04-02">2 April 2027</time><br>
+            Institute of Astronomy, Cambridge
+          </p>
+          <p class="actions">
+            <a class="btn" href={form}>Register</a>
+            <a href="#programme">See the draft programme</a>
+          </p>
+        </div>
+        <figure class="hero-fig">
+          <div class="plot"><svg role="img" aria-label="Schematic colour–mass diagram of galaxies"></svg></div>
+          <figcaption data-keepout>
+            <b>Fig. 1.</b> Schematic colour–mass diagram. Star-forming galaxies in the
+            <span class="key" style="--c: var(--blue)"></span>blue cloud cross the
+            <span class="key" style="--c: var(--green)"></span>green valley as they quench onto the
+            <span class="key" style="--c: var(--red)"></span>red sequence.
+            <span class="key ring"></span>Rings mark AGN hosts.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="about" aria-labelledby="about-h">
+      <div class="wrap split">
+        <div class="prose">
+          <h2 id="about-h">About the meeting</h2>
+          <p>The Galaxy and AGN Evolution Scientific Working Group (GAEV-SWG) brings together Euclid Consortium members studying how galaxies and their central black holes grow, transform and stop forming stars.</p>
+          <p>Over three days at the Institute of Astronomy we will share early science from Euclid data, take stock of the group’s key projects, and plan the work ahead of the next data releases. Expect contributed talks, posters, and plenty of time for working groups to meet in person.</p>
+        </div>
+        <aside class="facts" aria-labelledby="facts-h">
+          <h3 id="facts-h">At a glance</h3>
+          <dl>
+            <dt>Dates</dt>
+            <dd>Wednesday 31 March – Friday 2 April 2027</dd>
+            <dt>Venue</dt>
+            <dd>Institute of Astronomy, Madingley Road, Cambridge</dd>
+            <dt>Format</dt>
+            <dd>In person: talks, posters and working sessions</dd>
+            <dt>Registration</dt>
+            <dd>Open now, <a href="#register">via the online form</a></dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" id="programme" aria-labelledby="programme-h">
+      <div class="wrap">
+        <h2 id="programme-h">Programme</h2>
+        <p class="lede">A draft outline. Sessions and timings will be finalised once contributions have been reviewed.</p>
+        <div class="days">
+          {days.map((day, i) => (
+            <section class="day" aria-labelledby={`day-${i + 1}`}>
+              <h3 id={`day-${i + 1}`}>{day.name}</h3>
+              <ol class="slots">
+                {day.slots.map(s => (
+                  <li class={s.pause ? 'pause' : undefined}><time>{s.time}</time><span>{s.title}</span></li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="register" aria-labelledby="register-h">
+      <div class="wrap split">
+        <div class="prose">
+          <h2 id="register-h">Registration</h2>
+          <p>Register with the online form. If you would like to give a talk or present a poster, add a contribution title and abstract on the same form.</p>
+          <p><a class="btn" href={form}>Open the registration form</a></p>
+        </div>
+        <div>
+          <h3>Key dates</h3>
+          <ol class="timeline">
+            {keyDates.map(d => <li style={`--c: ${d.c}`}><span class="when">{d.when}</span>{d.what}</li>)}
+          </ol>
+          <p class="small"><a href={`${base}gaev-swg-2027.ics`} download>Add the meeting to your calendar</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="venue" aria-labelledby="venue-h">
+      <div class="wrap split">
+        <div class="prose">
+          <h2 id="venue-h">Venue</h2>
+          <p>The meeting is held at the Institute of Astronomy (IoA), University of Cambridge, on the western edge of the city and about 30 minutes’ walk from the centre.</p>
+          <p>Room details will be confirmed closer to the meeting.</p>
+        </div>
+        <div>
+          <h3>Address</h3>
+          <address>
+            Institute of Astronomy<br>
+            Madingley Road<br>
+            Cambridge CB3 0HA<br>
+            United Kingdom
+          </address>
+          <ul class="links">
+            <li><a href="https://www.openstreetmap.org/search?query=Institute%20of%20Astronomy%2C%20Madingley%20Road%2C%20Cambridge">View on OpenStreetMap</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Institute+of+Astronomy+Madingley+Road+Cambridge">View on Google Maps</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="travel" aria-labelledby="travel-h">
+      <div class="wrap">
+        <h2 id="travel-h">Travel and accommodation</h2>
+        <div class="cols">
+          <div>
+            <h3>Getting to Cambridge</h3>
+            <p>Trains from London King’s Cross take about 50 minutes, and from London Liverpool Street about 1 hour 15 minutes.</p>
+            <p>London Stansted is the nearest major airport, with direct trains to Cambridge in around 35 minutes. Thameslink runs direct from Gatwick; from Heathrow, travel via central London.</p>
+          </div>
+          <div>
+            <h3>Getting to the IoA</h3>
+            <p>From Cambridge station, the Universal bus runs through the city centre to West Cambridge; get off on Madingley Road. A taxi takes about 15 minutes.</p>
+            <p>Parking on site is very limited. Madingley Road Park &amp; Ride is a short walk away, and Cambridge is flat and easy to cycle.</p>
+          </div>
+          <div>
+            <h3>Where to stay</h3>
+            <p>The meeting falls in the University’s Easter vacation, when many colleges let guest rooms through <a href="https://www.universityrooms.com/">University Rooms</a>.</p>
+            <p>Hotels in the city centre fill up quickly in spring, so book early.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p>Euclid Galaxy and AGN Evolution Scientific Working Group meeting 2027, hosted by the Institute of Astronomy, University of Cambridge.</p>
+    </div>
+  </footer>
+
+  <script>
+    import '../scripts/hero.js';
+  </script>
+</body>
+</html>

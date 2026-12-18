@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GAEV-SWG 2027//EN
+BEGIN:VEVENT
+UID:gaev-swg-2027@christopherlovell.github.io
+DTSTAMP:20261218T120000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270403
+SUMMARY:Euclid GAEV-SWG meeting 2027
+LOCATION:Institute of Astronomy\, Madingley Road\, Cambridge CB3 0HA\, UK
+URL:https://christopherlovell.github.io/2027/
+END:VEVENT
+END:VCALENDAR
